@@ -81,6 +81,12 @@ node server.js
 
 網址: `https://ggk7015.github.io/classwebsite/`
 
+### 後端 API 與 WebSocket
+
+GitHub Pages 只執行靜態前端，無法執行 Django、SQLite 或 WebSocket。後端原始碼與 CI 已一併託管於本倉庫；正式使用時，請將 `backend/` 部署到支援 ASGI、PostgreSQL 與 Redis 的雲端服務，並在前端設定 `window.CLASS_API_BASE` 指向該 API 網址。請勿將 `.env`、資料庫檔案或 API 金鑰提交至 Git。
+
+GitHub Actions 會在每次推送 `main` 時建置並部署前端，且執行 Django system check、migration 與後端測試。
+
 ### Tailscale 部署
 
 ```bash

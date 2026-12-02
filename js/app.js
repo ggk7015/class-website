@@ -126,7 +126,11 @@ function initNavigation() {
     'view-timetable': '課表查詢',
     'view-events': '重要日程',
     'view-leave': '請假說明',
-    'view-faq': '常見問題 FAQ'
+    'view-faq': '常見問題 FAQ',
+    'view-community': '班級聊天室',
+    'view-cobuild': '共建工作區',
+    'view-ai': '班級 AI 助理',
+    'view-admin': '一體化管理'
   };
 
   // Switch to target view
