@@ -42,4 +42,4 @@ jobs:
       - name: Run backend tests
         env:
           DJANGO_SETTINGS_MODULE: config.settings
-        run: python -m pytest apps/chat/test_api.py apps/chat/test_ws.py -v || python manage.py test apps.chat.tests --verbosity=2
+        run: python manage.py test apps.chat apps.users apps.ai_models --verbosity=2
