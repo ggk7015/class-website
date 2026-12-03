@@ -1,0 +1,35 @@
+{
+  "name": "資二丙班級資訊站",
+  "short_name": "資二丙",
+  "description": "班級公告、學習與生活資訊 - 支援離線存取",
+  "start_url": "/class-website/",
+  "scope": "/class-website/",
+  "display": "standalone",
+  "background_color": "#fbf7f2",
+  "theme_color": "#b5441c",
+  "orientation": "portrait-primary",
+  "categories": ["education", "school"],
+  "lang": "zh-TW",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+      {
+        "src": "/class-website/public/assets/icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/class-website/public/assets/icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/class-website/public/assets/icons/icon-512-maskable.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+}

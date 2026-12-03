@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Local runtime data and secrets
+*.sqlite3
+.env
+.env.*
+!.env.example
+media/
+staticfiles/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build output
+dist/
+build/
+
+# Rust
+server-rust/target/
+server-rust.exe
+*.pdb
+
+# Binaries / Releases
+releases/
+*.exe
+*.apk
+*.ipk
+*.zip
+
+# Benchmark / temp
+benchmark.bat
+
+java/out/
+*.class
