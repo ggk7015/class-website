@@ -27,6 +27,12 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Rust server
+        run: cargo build --release --manifest-path server-rust/Cargo.toml
+
       - name: Install dependencies
         run: npm ci
 
