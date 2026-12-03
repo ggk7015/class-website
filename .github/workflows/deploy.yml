@@ -39,6 +39,26 @@ jobs:
       - name: Build Vite frontend
         run: npm run build
 
+      - name: Normalize GitHub Pages paths
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root = Path('dist')
+          html = root / 'index.html'
+          text = html.read_text(encoding='utf-8')
+          text = text.replace('/class-website/public/', '/class-website/')
+          html.write_text(text, encoding='utf-8')
+          manifest = root / 'manifest.json'
+          data = json.loads(manifest.read_text(encoding='utf-8'))
+          data['start_url'] = '/class-website/'
+          data['scope'] = '/class-website/'
+          for icon in data.get('icons', []):
+              icon['src'] = icon['src'].replace('/class-website/public/', '/class-website/')
+          manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+          test -f dist/assets/icons/icon-192.png
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
