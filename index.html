@@ -536,6 +536,13 @@
   <!-- Animation Engine (CSS-only, no Anime.js / Motion) -->
   <script type="module" src="./js/animations.js"></script>
 
+  <!-- API Base Configuration (must load before platform.js) -->
+  <script>
+    // Production: PythonAnywhere Django backend
+    // Development: relative /api (proxied by Vite)
+    window.CLASS_API_BASE = 'https://ggk7015.pythonanywhere.com/api';
+  </script>
+
   <!-- Service Worker Registration for Offline Access -->
   <script>
     if ('serviceWorker' in navigator) {
