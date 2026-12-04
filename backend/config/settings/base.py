@@ -124,6 +124,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SITE_ID = 1
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://yeast-hardcover-kidney-processes.trycloudflare.com',
+    'https://admin-yeast-hardcover-kidney-processes.trycloudflare.com',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+]
+
 ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_EMAIL_VERIFICATION = 'none'
