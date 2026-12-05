@@ -91,7 +91,7 @@ application = get_wsgi_application()
 點擊綠色 **Reload** 按鈕
 
 ### 步驟 9: 測試 API
-訪問：`https://ggk7015.pythonanywhere.com/api/accounts/register/` (應回傳 405 Method Not Allowed - 代表 API 正常運作)
+訪問：`https://ggk7015.pythonanywhere.com/api/auth/register/` (應回傳 405 Method Not Allowed - 代表 API 正常運作)
 
 ---
 
