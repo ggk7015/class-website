@@ -4,8 +4,23 @@ from apps.chat.models import Message, Room
 from apps.chat.serializers import MessageCreateSerializer, MessageSerializer
 
 
+# Allowed origins for WebSocket connections
+WEBSOCKET_ALLOWED_ORIGINS = [
+    'https://ggk7015.github.io',
+    'https://ggk7015.pythonanywhere.com',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+]
+
+
 class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
+        # Origin validation for cross-site WebSocket protection
+        origin = self.scope.get('origin')
+        if origin and origin not in WEBSOCKET_ALLOWED_ORIGINS:
+            await self.close(code=4402)  # Invalid origin
+            return
+
         if not self.scope.get('user') or not self.scope['user'].is_authenticated:
             await self.close(code=4401)
             return
@@ -15,7 +30,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             await self.close(code=4403)
             return
         self.room_group_name = f'chat_{self.room_id}'
-        
+
         await self.channel_layer.group_add(self.room_group_name, self.channel_name)
         await self.accept()
 
@@ -30,7 +45,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             await self.send(text_data=json.dumps({'error': serializer.errors}, ensure_ascii=False))
             return
         message = await self.save_message(serializer.validated_data['content'])
-        
+
         await self.channel_layer.group_send(
             self.room_group_name,
             {
