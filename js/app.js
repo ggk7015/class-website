@@ -117,7 +117,7 @@ function initSiteInfo() {
     if (!todayScheduleEl || !todayEventsEl || !todayDateEl) return;
 
     const today = new Date();
-    const todayStr = today.toISOString().split('T')[0]; // YYYY-MM-DD
+    const todayStr = getLocalDateStr();
     const dayNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
     const dayOfWeek = today.getDay(); // 0 = Sunday, 1 = Monday, etc.
 
@@ -167,7 +167,10 @@ function initSiteInfo() {
       if (upcomingEvents.length > 0) {
         const nextEvent = upcomingEvents[0];
         const cat = eventsData.categories[nextEvent.category] || { label: '', icon: '' };
-        const daysDiff = Math.ceil((new Date(nextEvent.startDate) - today) / (1000 * 60 * 60 * 24));
+        const [year, month, day] = nextEvent.startDate.split('-').map(Number);
+        const eventDate = new Date(year, month - 1, day);
+        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const daysDiff = Math.round((eventDate - todayStart) / (1000 * 60 * 60 * 24));
 
         let urgencyClass = '';
         let urgencyLabel = '';

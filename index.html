@@ -533,19 +533,19 @@
 
   </div>
 
+  <!-- API Base Configuration: load before dependent modules -->
+  <script>
+    // Production: PythonAnywhere Django backend
+    // Development: relative /api (proxied by Vite)
+    window.CLASS_API_BASE = 'https://ggk7015.pythonanywhere.com/api';
+  </script>
+
   <!-- JavaScript Module Bundle Entry Point -->
   <script type="module" src="./js/platform.js"></script>
   <script type="module" src="./js/app.js"></script>
 
   <!-- Animation Engine (CSS-only, no Anime.js / Motion) -->
   <script type="module" src="./js/animations.js"></script>
-
-  <!-- API Base Configuration (must load before platform.js) -->
-  <script>
-    // Production: PythonAnywhere Django backend
-    // Development: relative /api (proxied by Vite)
-    window.CLASS_API_BASE = 'https://ggk7015.pythonanywhere.com/api';
-  </script>
 
   <!-- Service Worker Registration for Offline Access -->
   <script>
